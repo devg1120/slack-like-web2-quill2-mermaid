@@ -1,0 +1,13 @@
+$moduleNamespace: qmc;
+
+@mixin setCssVar($name, $value, $np: $moduleNamespace) {
+  @if $np == '' {
+    --#{$name}: #{$value};
+  } @else {
+    --#{$np}-#{$name}: #{$value};
+  }
+}
+
+@function getCssVar($name, $np: $moduleNamespace) {
+  @return if($np == '', var(--#{$name}), var(--#{$np}-#{$name}));
+}
